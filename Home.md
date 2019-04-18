@@ -166,11 +166,13 @@ It is very important to stress that the last step of algorithm must be calculati
 
 ## <a name="L3">Results
 
-Results contins big tables and presenting of results in this wiki is not reasonable. Please look to the corresponding section of document 
+Results contins big tables and presenting of results in this wiki is not reasonable. Please look to the corresponding section of [document](https://github.com/Mirkes/DataImputation/blob/master/doc/Data%20imputation%20for%20visualisation.docx)
 
 ## <a name="L4">Conclusion
-## <a name="L5">References
 
+As we can see from Table 1 kNN is the fastest method and for very high dimensions it looks like only usable method. Probabilistic PCA is very slow method and usage of this method for big datasets is impossible. Moreover for database with large number of missed values PPCA sometimes impute inappropriate values (see Table 6).
+
+## <a name="L5">References
 1. <a name="R1">Borg, I.; Groenen, P. (2005). Modern Multidimensional Scaling: theory and applications (2nd ed.). New York: Springer-Verlag. pp. 207–212. ISBN 0-387-94845-7. [DOI: 10.1007/978-1-4757-2711-1](https://doi.org/10.1007/978-1-4757-2711-1)
 
 1. <a name="R2">Pearson, K., 1901. LIII. On lines and planes of closest fit to systems of points in space. The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science, 2(11), pp.559-572.. [DOI: 10.1080/14786440109462720](https://doi.org/10.1080/14786440109462720)
