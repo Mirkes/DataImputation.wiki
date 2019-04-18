@@ -36,6 +36,11 @@ Restricted representation can have individual restriction (intervals) for each d
 
 Let us consider set of intervals _I<sub>1</sub>,&hellip;,I<sub>n</sub>,I<sub>k</sub>=_[_L<sub>k</sub>,U<sub>k</sub>_] where _L<sub>k</sub>_ is low border and _U<sub>k</sub>_ us upper border of interval _I<sub>k</sub>_. Let incomplete point _d_ contains missed values in coordinates _d<sub>g</sub>, g&isin;G_ where _G&sub;{1,&hellip;,n}_. Let us denote 
 
+<img height=134 src="https://github.com/Mirkes/ElMap/blob/master/wikiFigures/form031999.png"/>
+
+
+
+
 ### <a name="L22">Distance between complete and incomplete points
 ### <a name="L23">Distance between two incomplete points
 ### <a name="L24">kNN data repair
