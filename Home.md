@@ -66,14 +66,108 @@ Formula (5) can be used for unrestricted case too (with _L<sub>i</sub>=-&infin;,
 
 ### <a name="L23">Distance between two incomplete points
 
+Let us consider two incomplete points _d<sub>1</sub>_ and _d<sub>2</sub>_ with set of missed attributes _G<sub>1</sub>_ for the first point and _G<sub>2</sub>_ for the second one. We will use infimum of distances between points of different sets as distance between sets. In this case we can write
 
+<img height=105 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form006.png"/>
 
+It can be seen that the closest points in intervals _I<sub>d<sub>1</sub></sub>_ and _I<sub>d<sub>2</sub></sub>_ are points _x<sub>1</sub>_ and _x<sub>2</sub>_ defined as:
 
+<img height=238 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form007.png"/>
 
+where
+
+<img height=43 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form008.png"/>
+
+is the mean point of intervals _I<sub>1i</sub>_ and _I<sub>2i</sub>_ intersection. For infinite intervals we select _middle(I<sub>1i</sub>&cap;I<sub>2i</sub>)=0_.
 
 ### <a name="L24">kNN data repair
+The main idea of this method is to use mean (weighted mean) value of required attribute of k nearest neighbours of target point. For this method we have to calculate distance between two incomplete points. Currently implemented version required memory for complete distance matrix.
+
 ### <a name="L25">SVD with gaps
+
+The problem of SVD with missing data was considered in many works (see, for example, [[15](#R15), [16](#R16), [17](#R17)]). The main difference of our approach is consideration of restricted problem.
+
+We have data matrix _D_ with elements _d<sub>ij</sub>_ where _i=1,&hellip;,n_ is number of object and _j=1,&hellip;,m_ is number of attribute. Attributes can have missed values. Let us denote missed values as ‘@’. For each attribute of each data point we define interval of acceptable values _I<sub>ij</sub>=_[_L<sub>ij</sub>,U<sub>ij</sub>_].
+
+We want to use found principal components to restore data:
+
+<img height=63 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form009.png"/>
+
+where _k_ is number of principal component, _b<sup>s</sup>, y<sup>s</sup>_ are vectors of _s_ principal component (PC) and _x<sub>i</sub><sup>s</sup>_ is length of projection of _i_ data point to _s_ principal component. We need to find such components that for known values the difference between known value and reconstruction is as small as possible and for unknown values a reconstruction has to belong the interval of accepted values. This means that we want to find _k_ principal components _b<sup>s</sup>, y<sup>s</sup>_ such that minimise function
+
+<img height=79 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form010.png"/>
+
+This problem can be solved by greedy algorithm. Let us define _d<sub>ij</sub><sup>0</sup>=d<sub>ij</sub>_. Then we find one PC _b<sup>1</sup>, y<sup>1</sup>_ for data _d<sub>ij</sub><sup>0</sup>_, subtract reconstruction from this data _d<sub>ij</sub><sup>1</sup>=_d<sub>ij</sub><sup>0</sup>-b<sub>j</sub><sup>1</sup>-x<sub>i</sub><sup>1</sup> y<sub>j</sub><sup>1</sup>_ and will search the second principal component as the first principal component for data matrix _D<sup>1</sup>_.
+
+As a result we can consider problem of one principal component search only. For this we have to find vectors _x, b, y_ which minimise
+
+<img height=78 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form011.png"/>
+
+Let us denote number of known values in _j_ attribute of data matrix as _m<sub>j</sub>_. We now will minimise function (11). Let us initialise vector _b_ by following values:
+
+<img height=57 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form012.png"/>
+
+To initialise vector _y_ we randomly generate all coordinates of this vector and then normalise vector to unit length.
+Now we can use vectors _b_ and _y_ to calculate vector _x_. Then use fixed vectors _x_ and _y_ to calculate _b_, and then use vectors _b_ and _x_ to calculate _y_.
+
+Let us consider all three steps of algorithm.
+
+Search of _x_ for fixed _b_ and _y_. First of all, function (11) has minimum in the point of zero derivative or in the border of intervals _I<sub>ij</sub>_. Let us find the derivative with respect to _x<sub>p</sub>_:
+
+<img height=111 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form0121.png"/>
+
+After some algebra we have
+
+<img height=65 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form013.png"/>
+
+where _G=_{_j:d<sub>pj</sub>=@_}.
+Now we can find projection point as _d'<sub>ij<sub>=b<sub>j</sub>+x<sub>i</sub>y<sub>j</sub>_. If for all missed values of data point we have _d'<sub>ij</sub>&isin;I<sub>ij</sub>_ then found vector _x_ is solution of problem (11) with fixed _b_ and _y_. Otherwise we have to provide hold of restriction. We can reformulate problem (11) with fixed _b_ and _y_ for one point _d_ as finding of projection _d'_ of point _d-b_ with unknown coordinates _d<sub>i</sub>, i&isin;G_ onto unit vector _y_ with restriction that _d'<sub>i</sub>&isin;I<sub>i</sub>,&forall;i&isin;G_. It means that we have to minimise distance between points _d_ and _d'_:
+
+<img height=51 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form014.png"/>
+
+Solution of this problem for fixed _x_ is 
+
+<img height=86 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form015.png"/>
+
+Now we can solve problem (14) with following algorithm:
+
+1. Solve unconstrained problem (14) by formula (13).
+1. Correct projection by formula (15).
+1. Solve problem (14) for point 
+
+<img height=45 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form016.png"/>
+
+by formula
+
+<img height=23 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form017.png"/>
+
+1. Repeat steps 2 and 3 until convergence.
+
+Really we firstly search projection by usage of known coordinates only. Then we project found point into multidimensional interval _I<sub>d</sub>_. Then we change the length of projection _x_ to minimise target function and repeat this process. Unfortunately, it is possible to have final projection which is not satisfied restrictions. In this case we have contradiction in restrictions for specified vectors _b_ and _y_.
+The next step is search of vector _b_ for known _x_ and _y_. For this purpose we calculate derivative
+
+<img height=109 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form0171.png"/>
+
+After some algebra we have
+
+<img height=108 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form018.png"/>
+
+It is evident that during this step function (11) can decrease only.
+The last step is to find vector _y_ for known _x_ and _b_.
+
+<img height=110 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form0181.png"/>
+
+After some algebra we have
+
+<img height=103 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form019.png"/>
+
+And the last operation is normalisation of vector _y_ to unit length.
+It is very important to stress that the last step of algorithm must be calculation of vector _x_ because this step provides hold of conditions.
+
 ## <a name="L3">Results
+
+Results contins big tables and presenting of results in this wiki is not reasonable. Please look to the corresponding section of document 
+
 ## <a name="L4">Conclusion
 ## <a name="L5">References
 
@@ -104,3 +198,9 @@ Formula (5) can be used for unrestricted case too (with _L<sub>i</sub>=-&infin;,
 1. <a name="R13">K.L. Clarkson Nearest-neighbor searching and metric space dimensions T. Darrell T, et al. (Eds.), Nearest-Neighbor Methods in Learning and Vision, The MIT Press (2005), pp. 15-59. [DOI: 10.7551/mitpress/4908.003.0005 ](https://doi.org/10.7551/mitpress/4908.003.0005 )
 
 1. <a name="R14">Deza, E.; Deza, M. (2006), Dictionary of Distances, Elsevier, ISBN 0-444-52087-2. [DOI: 10.1016/B978-044452087-6/50020-2](https://doi.org/10.1016/B978-044452087-6/50020-2)
+
+1. <a name="R15">Gorban, A.N. and Rossiev, D.A., 1996. Neural networks on personal computer. Novosibirsk: Science (RAN), 276.
+
+1. <a name="R16">Brand M. (2002) Incremental Singular Value Decomposition of Uncertain Data with Missing Values. In: Heyden A., Sparr G., Nielsen M., Johansen P. (eds) Computer Vision — ECCV 2002. ECCV 2002. Lecture Notes in Computer Science, vol 2350. Springer, Berlin, Heidelberg [DOI: 10.1007/3-540-47969-4_47](https://doi.org/10.1007/3-540-47969-4_47)
+
+1. <a name="R17">Kurucz, M., Benczúr, A.A. and Csalogány, K., 2007, August. Methods for large scale SVD with missing values. In Proceedings of KDD cup and workshop (Vol. 12, pp. 31-38).
