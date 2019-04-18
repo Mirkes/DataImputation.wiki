@@ -36,13 +36,41 @@ Restricted representation can have individual restriction (intervals) for each d
 
 Let us consider set of intervals _I<sub>1</sub>,&hellip;,I<sub>n</sub>,I<sub>k</sub>=_[_L<sub>k</sub>,U<sub>k</sub>_] where _L<sub>k</sub>_ is low border and _U<sub>k</sub>_ us upper border of interval _I<sub>k</sub>_. Let incomplete point _d_ contains missed values in coordinates _d<sub>g</sub>, g&isin;G_ where _G&sub;{1,&hellip;,n}_. Let us denote 
 
-<img height=134 src="https://github.com/Mirkes/ElMap/blob/master/wikiFigures/form031999.png"/>
+<img height=45 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form001.png"/>
 
+point with zeros on the place of missed coordinates. Then point _d_ can be represented as multidimensional interval
 
+<img height=54 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form002.png"/>
 
+It is necessary to note that representation (2) is valid for both restricted and unrestricted representation with finite intervals in case of restricted representation and infinite intervals otherwise.
 
 ### <a name="L22">Distance between complete and incomplete points
+
+There are two possible tasks: calculation of distance between complete and incomplete data points and calculation of distance between two incomplete data points. In this section we consider calculation of distance between complete point _y_ and multidimensional interval _I<sub>d</sub>_ (2) for data point _d_ with set of missed coordinates _G_. Set of known coordinates is _G&#773;_. In accordance with definition of distance between point and set [[14](#R14)] we have 
+
+<img height=33 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form003.png"/>
+
+For Euclidean distance we can write
+
+<img height=120 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form0031.png"/>
+
+All summands in the sum under infimum operator are independent and we can rewrite this formula as
+
+<img height=50 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form004.png"/>
+
+For unrestricted representation we have the zero second summand in (4). For restricted intervals we have
+
+<img height=88 src="https://github.com/Mirkes/DataImputation/blob/master/WikiFigures/form005.png"/>
+
+Formula (5) can be used for unrestricted case too (with _L<sub>i</sub>=-&infin;,U<sub>i</sub>=&infin;_).
+
 ### <a name="L23">Distance between two incomplete points
+
+
+
+
+
+
 ### <a name="L24">kNN data repair
 ### <a name="L25">SVD with gaps
 ## <a name="L3">Results
