@@ -13,12 +13,12 @@ Content
 <b>[Conclusion](#L4)<br>
 <b>[References](#L5)<br>
 
-## <a name="L1">Introduction
-Let us consider problem of visualisation of incomplete data (data with missing values).
-
 Please cite this as
 
 Mirkes, EM, Zinovyev A, Gorban, AN “Data imputation”, available online on https://github.com/Mirkes/DataImputation, accessed Date_of_Access
+
+## <a name="L1">Introduction
+Let us consider problem of visualisation of incomplete data (data with missing values).
 
 There are two main approaches of data visualisation: multidimensional scaling and principal objects. Principal object approaches can be presented as partial case of multidimensional scaling [[1](#R1)]. The main difference for us is creation of close form procedure of finding of coordinates of any point in low dimensional space by principal objects approach. Alternative multidimensional scaling approach works with similarity matrix only. This means that there is no way to find coordinates of low dimensional projection of any new point. There are many different principal objects [[2](#R2), [3](#R3), [4](#R4), [5](#R5), [6](#R6), [7](#R7), [8](#R8), [9](#R9), [10](R10)] from Principal Components (PCs) and principal curves to elastic maps and principal graphs.
 
